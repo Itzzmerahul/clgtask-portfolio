@@ -3,25 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>John Doe | Creative Developer & Designer</title>
+    <title>Rahul Krishna T | Java Backend Developer</title>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
     <style>
-        /* CSS Custom Properties (Variables) for easy theme management */
+        /* --- CSS STYLES --- */
+        
+        /* 1. CSS Custom Properties (Variables) */
         :root {
-            --primary-color: #3a6ea5;
-            --secondary-color: #ff6b6b;
-            --background-color: #f0f4f8;
-            --surface-color: #ffffff;
-            --text-color: #333333;
-            --light-gray-color: #dbe2ef;
-            --dark-blue-color: #112d4e;
-            --shadow-color: rgba(0, 0, 0, 0.1);
-            --font-family: 'Poppins', sans-serif;
+            --bg-color: #0a192f;
+            --surface-color: #112240;
+            --primary-text-color: #ccd6f6;
+            --secondary-text-color: #8892b0;
+            --accent-color: #64ffda;
+            --accent-color-dark: #00c7a3;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --font-primary: 'Inter', sans-serif;
+            --font-mono: 'Roboto Mono', monospace;
         }
 
-        /* Basic Reset and Global Styles */
+        /* 2. Basic Reset and Global Styles */
         * {
             margin: 0;
             padding: 0;
@@ -33,39 +37,49 @@
         }
 
         body {
-            font-family: var(--font-family);
-            background-color: var(--background-color);
-            color: var(--text-color);
+            font-family: var(--font-primary);
+            background-color: var(--bg-color);
+            color: var(--primary-text-color);
             line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .container {
             max-width: 1100px;
             margin: auto;
             padding: 0 2rem;
-            overflow: hidden;
         }
 
-        h1, h2, h3 {
-            color: var(--dark-blue-color);
-            margin-bottom: 1rem;
+        h1, h2, h3, h4 {
+            color: var(--primary-text-color);
+            line-height: 1.2;
         }
-        
-        h1 { font-size: 3rem; }
-        h2 { font-size: 2.5rem; }
-        h3 { font-size: 1.5rem; }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        /* Stylish heading underline */
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
 
         section {
-            padding: 6rem 0;
-            border-bottom: 1px solid var(--light-gray-color);
-        }
-        section:last-of-type {
-            border-bottom: none;
+            padding: 100px 0;
         }
 
-        /* Header and Navigation */
+        /* 3. Header and Navigation */
         .main-header {
-            background: rgba(255, 255, 255, 0.8);
+            background: rgba(10, 25, 47, 0.85);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             position: fixed;
@@ -73,10 +87,10 @@
             top: 0;
             left: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px var(--shadow-color);
-            transition: background 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: top 0.3s ease;
         }
-
+        
         .main-nav {
             display: flex;
             justify-content: space-between;
@@ -85,393 +99,278 @@
         }
 
         .logo {
+            font-family: var(--font-mono);
             font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
+            font-weight: 500;
+            color: var(--accent-color);
             text-decoration: none;
         }
-
+        
         .nav-links {
             list-style: none;
             display: flex;
+            align-items: center;
         }
 
         .nav-links li {
-            margin-left: 25px;
+            margin-left: 30px;
+            font-family: var(--font-mono);
         }
 
         .nav-links a {
             text-decoration: none;
-            color: var(--dark-blue-color);
-            font-weight: 500;
-            position: relative;
+            color: var(--primary-text-color);
             transition: color 0.3s ease;
         }
 
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--secondary-color);
-            transition: width 0.3s ease;
-        }
-
         .nav-links a:hover, .nav-links a.active {
-            color: var(--primary-color);
+            color: var(--accent-color);
         }
 
-        .nav-links a:hover::after, .nav-links a.active::after {
-            width: 100%;
-        }
-
-        /* Hamburger Menu for Mobile */
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .hamburger .bar {
-            width: 25px;
-            height: 3px;
-            background-color: var(--dark-blue-color);
-            border-radius: 5px;
-            transition: all 0.3s ease-in-out;
-        }
-
-        /* Hero Section (First section, combined with About) */
-        #about {
-            padding-top: 120px; /* Adjust for fixed header */
-            min-height: 100vh;
+        /* 4. Hero Section */
+        #hero {
             display: flex;
             align-items: center;
             justify-content: center;
+            min-height: 100vh;
+            padding-top: 70px;
         }
 
-        .about-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 3rem;
+        .hero-content {
+            max-width: 900px;
         }
 
-        .about-text {
-            flex-basis: 60%;
+        .hero-content .intro {
+            color: var(--accent-color);
+            font-family: var(--font-mono);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+        }
+
+        .hero-content .subtitle {
+            font-size: clamp(2rem, 7vw, 4rem);
+            color: var(--secondary-text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            max-width: 600px;
+            color: var(--secondary-text-color);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color-dark);
+            color: var(--bg-color);
         }
         
-        .about-text .intro {
-            color: var(--primary-color);
-            font-weight: 600;
-            font-size: 1.2rem;
+        /* Typewriter Cursor */
+        .typewriter-text .cursor {
+            display: inline-block;
+            background-color: var(--accent-color);
+            margin-left: 0.1rem;
+            width: 3px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0% { background-color: var(--accent-color); }
+            49% { background-color: var(--accent-color); }
+            50% { background-color: transparent; }
+            99% { background-color: transparent; }
+            100% { background-color: var(--accent-color); }
         }
 
-        .about-image {
-            flex-basis: 35%;
-            text-align: center;
-        }
-
-        .about-image img {
-            width: 100%;
-            max-width: 300px;
-            border-radius: 50%;
-            border: 5px solid var(--surface-color);
-            box-shadow: 0 10px 30px var(--shadow-color);
-            transition: transform 0.3s ease;
-        }
-        
-        .about-image img:hover {
-            transform: scale(1.05);
-        }
-
-        /* Skills Section */
-        .skills-grid {
+        /* 5. Skills and Projects Cards */
+        .skills-grid, .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 1.5rem;
-            margin-top: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card, .project-card {
+            background: var(--surface-color);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px -15px var(--shadow-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .skill-card:hover, .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 30px -15px var(--shadow-color);
         }
 
         .skill-card {
-            background: var(--surface-color);
-            padding: 1.5rem;
+            align-items: center;
             text-align: center;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px var(--shadow-color);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
         }
 
         .skill-card svg {
             width: 50px;
             height: 50px;
             margin-bottom: 1rem;
-            fill: var(--primary-color);
+            fill: var(--accent-color);
         }
-
-        .skill-card h4 {
-            font-size: 1rem;
-            color: var(--dark-blue-color);
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .project-card {
-            background: var(--surface-color);
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px var(--shadow-color);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        
+        .project-image {
+            width: 100%;
+            height: 180px;
+            background-color: #233554;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
         }
 
         .project-image img {
             width: 100%;
-            height: 220px;
+            height: 100%;
             object-fit: cover;
-            display: block;
+            border-radius: 4px;
         }
 
         .project-info {
-            padding: 1.5rem;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
         }
-        
+
+        .project-info h3 {
+            color: var(--primary-text-color);
+            margin-bottom: 1rem;
+        }
         .project-info p {
+            color: var(--secondary-text-color);
+            font-size: 0.95rem;
             flex-grow: 1;
             margin-bottom: 1rem;
         }
 
+        .project-tags {
+            margin-bottom: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--secondary-text-color);
+        }
+        .project-tags span { margin-right: 10px; }
+
         .project-links a {
-            text-decoration: none;
-            color: var(--primary-color);
-            font-weight: 600;
+            color: var(--primary-text-color);
+            font-size: 1.5rem;
             margin-right: 1rem;
             transition: color 0.3s ease;
         }
         .project-links a:hover {
-            color: var(--secondary-color);
-        }
-
-        /* Image Gallery Section */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .gallery-item {
-            overflow: hidden;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px var(--shadow-color);
+            color: var(--accent-color);
         }
         
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease-in-out;
+        /* 6. Contact Section */
+        #contact { text-align: center; }
+        #contact p {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            color: var(--secondary-text-color);
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        /* Contact Section */
-        .contact-form {
-            max-width: 700px;
-            margin: 2rem auto 0;
-            background: var(--surface-color);
-            padding: 2.5rem;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px var(--shadow-color);
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.8rem;
-            border-radius: 5px;
-            border: 1px solid var(--light-gray-color);
-            font-family: var(--font-family);
-            font-size: 1rem;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 5px rgba(58, 110, 165, 0.5);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--primary-color);
-            color: #fff;
-            padding: 0.8rem 2rem;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-            
-        }
-
-        .btn:hover {
-            background: var(--dark-blue-color);
-            transform: translateY(-3px);
-        }
-        
-        .btn-secondary {
-            background: var(--secondary-color);
-        }
-        .btn-secondary:hover {
-            background: #e63946;
-        }
-
-        /* Footer */
+        /* 7. Footer */
         .main-footer {
-            background: var(--dark-blue-color);
-            color: var(--background-color);
             text-align: center;
             padding: 2rem 0;
         }
-
-        .social-links a {
-            color: var(--background-color);
-            margin: 0 10px;
-            font-size: 1.5rem;
-            transition: color 0.3s ease;
-        }
-        .social-links a:hover {
-            color: var(--secondary-color);
-        }
-        
         .main-footer p {
-            margin-top: 1rem;
-            font-size: 0.9rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--secondary-text-color);
         }
 
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 2rem; }
+        /* 8. Scroll Animation Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.6s ease-out;
+        }
 
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 9. Responsive Design & Mobile Navigation */
+        .hamburger { display: none; }
+        
+        @media (max-width: 768px) {
             .nav-links {
                 position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
+                top: 0;
+                right: -100%;
+                width: min(75vw, 400px);
+                height: 100vh;
                 background: var(--surface-color);
                 flex-direction: column;
                 align-items: center;
-                padding-top: 50px;
-                transition: left 0.4s ease-in-out;
+                justify-content: center;
+                transition: right 0.4s ease-in-out;
+                box-shadow: -10px 0 30px -15px var(--shadow-color);
             }
 
             .nav-links.active {
-                left: 0;
+                right: 0;
             }
 
             .nav-links li {
-                margin: 20px 0;
+                margin: 25px 0;
             }
 
             .hamburger {
                 display: flex;
-            }
-            
-            /* Hamburger animation */
-            .hamburger.active .bar:nth-child(2) {
-                opacity: 0;
-            }
-            .hamburger.active .bar:nth-child(1) {
-                transform: translateY(8px) rotate(45deg);
-            }
-            .hamburger.active .bar:nth-child(3) {
-                transform: translateY(-8px) rotate(-45deg);
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                z-index: 1001; /* Above nav links */
             }
 
-            .about-content {
-                flex-direction: column-reverse;
-                text-align: center;
+            .hamburger .bar {
+                width: 25px;
+                height: 3px;
+                background-color: var(--accent-color);
+                border-radius: 5px;
+                transition: all 0.3s ease-in-out;
             }
             
-            .about-text {
-                margin-top: 2rem;
-            }
+            /* Hamburger 'X' animation */
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
         }
-        
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 1rem;
-            }
-            
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.8rem; }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
     </style>
 </head>
 <body>
 
-    <!-- Header & Navigation -->
-    <header class="main-header">
+    <header class="main-header" id="main-header">
         <nav class="container main-nav">
-            <a href="#" class="logo">Rahul Krishna T</a>
+            <a href="#" class="logo">RKT</a>
             <ul class="nav-links">
-                <li><a href="#about" class="active">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about" class="nav-link active">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
             <div class="hamburger">
                 <span class="bar"></span>
@@ -482,107 +381,74 @@
     </header>
 
     <main>
-        <!-- About Me Section -->
+        <section id="hero">
+            <div class="container hero-content reveal">
+                <p class="intro">Hi, my name is</p>
+                <h1>Rahul Krishna T.</h1>
+                <h2 class="subtitle typewriter-text">I build robust backend systems.</h2>
+                <p>I'm a Java Backend Developer specializing in building scalable and efficient server-side applications and APIs. With a passion for clean architecture and microservices, I architect and create the digital backbone for modern web experiences.</p>
+                <a href="#contact" class="btn">Get In Touch</a>
+            </div>
+        </section>
+
         <section id="about">
-            <div class="container about-content">
-                <div class="about-text">
-                    <p class="intro">Hello, I'm</p>
-                    <h1>Rahul Krishna T</h1>
-                    <h3>Java Backend Developer </h3>
-                    <p>I build beautiful, responsive, and user-friendly websites and applications. With a passion for clean code and modern design, I turn complex problems into elegant digital solutions. Welcome to my corner of the internet!</p>
-                    <br>
-                    <a href="#contact" class="btn">Get In Touch</a>
-                    <a href="#projects" class="btn btn-secondary">View My Work</a>
-                </div>
-                <div class="about-image">
-                    <img src="https://placehold.co/400x400/3a6ea5/ffffff?text=JD" alt="A portrait of John Doe">
-                </div>
+            <div class="container reveal">
+                <h2>About Me</h2>
+                <p style="color: var(--secondary-text-color);">As a dedicated backend developer, my expertise lies in the Java ecosystem, particularly with the Spring Framework. I excel at designing and implementing RESTful APIs, managing complex database schemas, and ensuring the reliability of systems through robust testing and deployment practices. My work involves architecting microservices, integrating with third-party services, and building the CI/CD pipelines that bring code to production efficiently. I'm always exploring new technologies to improve performance and scalability.</p>
             </div>
         </section>
 
-        <!-- Skills Section -->
         <section id="skills">
-            <div class="container">
-                <h2 style="text-align: center;">My Technical Skills</h2>
+            <div class="container reveal">
+                <h2>Technical Skillset</h2>
                 <div class="skills-grid">
-                    <!-- Skill 1: HTML5 -->
                     <div class="skill-card">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622H5.412l.663 7.425h8.974l-.386 4.254-2.791.77-2.809-.77-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
-                        <h4>HTML5</h4>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M349.4 150.6c-4.5-3.4-11.1-2-14.5 2.5s-2 11.1 2.5 14.5c44.8 34.3 72.6 89.4 72.6 148.4s-27.8 114.1-72.6 148.4c-4.5 3.4-6 9.6-2.5 14.5s9.6 6 14.5 2.5C407.7 443.2 448 382.4 448 316s-40.3-127.2-98.6-165.4zM221.5 40.7c-4.5-3.4-11.1-2-14.5 2.5s-2 11.1 2.5 14.5C254.3 92.1 288 143.2 288 200c0 13.9-1.9 27.5-5.5 40.5c-3.1 11.1 3.5 22.3 14.6 25.4s22.3-3.5 25.4-14.6C325.9 238 328 223.5 328 208c0-79.5-39.2-150.3-106.5-167.3zM162.6 150.6c-44.8 34.3-72.6 89.4-72.6 148.4s27.8 114.1 72.6 148.4c4.5 3.4 6 9.6 2.5 14.5s-9.6 6-14.5 2.5C92.3 443.2 52 382.4 52 316s40.3-127.2 98.6-165.4c4.5-3.4 11.1-2 14.5 2.5s2 11.1-2.5 14.5zM229.5 272c-3.1-11.1-14.3-17.7-25.4-14.6s-17.7 14.3-14.6 25.4C193.9 296 192 309.5 192 324c0 79.5 39.2 150.3 106.5 167.3c4.5 3.4 11.1 2 14.5-2.5s2-11.1-2.5-14.5C265.7 440.1 232 388.8 232 332c0-13.9 1.9-27.5 5.5-40.5c.1 0 .1 0 .1 0s0 0 0 0z"/></svg>
+                        <h4>Java & Spring</h4>
                     </div>
-                    <!-- Skill 2: CSS3 -->
                     <div class="skill-card">
-                       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.5 0h-21l1.91 21.563L12 24l8.564-2.438L22.5 0zM12 19.35l-5.379-1.443-.33-4.171h2.622l.188 2.11 2.809.77 2.791-.77.386-4.254H6.075l-.663-7.425h12.11l-.23 2.622H8.783l.232 2.718h7.91l-.744 8.157z"/></svg>
-                        <h4>CSS3</h4>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M448 256c0-106-86-192-192-192S64 150 64 256s86 192 192 192S448 362 448 256zM256 32a224 224 0 1 1 0 448 224 224 0 1 1 0-448zm-80 128c-17.7 0-32 14.3-32 32s14.3 32 32 32c17.7 0 32-14.3 32-32s-14.3-32-32-32zm80 0c-17.7 0-32 14.3-32 32s14.3 32 32 32c17.7 0 32-14.3 32-32s-14.3-32-32-32zm80 0c-17.7 0-32 14.3-32 32s14.3 32 32 32c17.7 0 32-14.3 32-32s-14.3-32-32-32zM256 256c-27 0-50.8-14.3-64-35.3c-.6-1-1.6-1.7-2.8-1.7s-2.2 .7-2.8 1.7C173.8 241.7 150 256 123 256H112c-17.7 0-32 14.3-32 32s14.3 32 32 32h16c.3 0 .5 0 .8 0c26.5 0 50.1-14.3 63.2-35.4c.6-1 1.6-1.6 2.8-1.6s2.2 .6 2.8 1.6C208.9 305.7 232.5 320 259.1 320c.3 0 .5 0 .8 0h16c17.7 0 32-14.3 32-32s-14.3-32-32-32H256z"/></svg>
+                        <h4>Databases (SQL/NoSQL)</h4>
                     </div>
-                    <!-- Skill 3: JavaScript -->
                     <div class="skill-card">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0V0zm22.034 18.262c.385-1.13.578-2.333.578-3.608 0-1.95-.588-3.68-1.764-5.182-1.176-1.503-2.86-2.254-5.05-2.254-1.765 0-3.21.49-4.336 1.468-.9.78-1.532 1.833-1.898 3.158l1.95.644c.22-.8.634-1.448 1.243-1.94.608-.49 1.352-.736 2.23-.736.99 0 1.803.335 2.44.99.638.656.956 1.514.956 2.576 0 .927-.247 1.755-.74 2.483-.495.73-1.21 1.24-2.148 1.532-.94.293-2.03.438-3.27.438H9.314V18.5h2.09c1.44 0 2.66-.147 3.66-.44.998-.293 1.82-.78 2.467-1.454.645-.674.968-1.513.968-2.517 0-.926-.255-1.74-.763-2.44-.508-.7-1.21-1.177-2.107-1.43l1.89-5.62H14.4l-1.614 4.935-1.44-.03v-4.905H9.314v10.12h5.542c1.32 0 2.51-.154 3.572-.46.84-.253 1.54-.673 2.1-1.26.56-.588.84-1.32.84-2.197 0-.83-.247-1.54-.74-2.13-.493-.59-1.18-.952-2.06-.952-.78 0-1.41.24-1.89.718-.48.48-.763 1.1-.852 1.86l-1.95-.645c.347-1.282.94-2.31 1.78-3.083.84-.773 1.95-1.16 3.33-1.16 2.06 0 3.66.694 4.8 2.083 1.14 1.388 1.71 3.14 1.71 5.255 0 1.32-.23 2.56-.69 3.718l-2.02 1.68z"/></svg>
-                        <h4>JavaScript</h4>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><path d="M112 0C85.5 0 64 21.5 64 48V96H48c-26.5 0-48 21.5-48 48v272c0 26.5 21.5 48 48 48h448c26.5 0 48-21.5 48-48V144c0-26.5-21.5-48-48-48h-16V48c0-26.5-21.5-48-48-48H112zM288 288c0-17.7-14.3-32-32-32s-32 14.3-32 32s14.3 32 32 32s32-14.3 32-32zM32 144h480V416H32V144zM544 96H496V48c0-8.8-7.2-16-16-16H112c-8.8 0-16 7.2-16 16V96H48c-8.8 0-16 7.2-16 16V464c0 8.8 7.2 16 16 16H496c8.8 0 16-7.2 16-16V112c0-8.8-7.2-16-16-16zM512 288c0-17.7-14.3-32-32-32s-32 14.3-32 32s14.3 32 32 32s32-14.3 32-32z"/></svg>
+                        <h4>Microservices & APIs</h4>
                     </div>
-                    <!-- Skill 4: React -->
-                    <div class="skill-card">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.5-11.5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zm5 0c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5zM12 17.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/></svg>
-                        <h4>React</h4>
-                    </div>
-                    <!-- Skill 5: Node.js -->
-                    <div class="skill-card">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.04 15.63c-1.21.49-2.5.74-3.86.74-.83 0-1.6-.1-2.3-.3l.63-2.53c.6.18 1.23.27 1.88.27.9 0 1.73-.18 2.5-.53.77-.35 1.42-.85 1.93-1.5.52-.65.78-1.44.78-2.38V12h-2.1v-.02c0-1.21-.38-2.22-1.13-3.03-.75-.8-1.72-1.2-2.9-1.2-.84 0-1.6.18-2.28.53l.63-2.53c.77-.27 1.6-.4 2.48-.4 1.36 0 2.6.25 3.7.74 1.1.5 2.02 1.2 2.75 2.12.73.92 1.1 2.02 1.1 3.3v.02c0 .9-.18 1.7-.53 2.4-.35.7-.83 1.28-1.44 1.74-.6.46-1.32.8-2.15 1.02zm7.1-1.13c-.6.35-1.3.62-2.1.8V10.8c.8-.18 1.5-.45 2.1-.8v6.5z"/></svg>
-                        <h4>Node.js</h4>
-                    </div>
-                    <!-- Skill 6: UI/UX Design -->
-                    <div class="skill-card">
-                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5l1.5-1.5L12 17l4-4-1.5-1.5L12 14l-3-3-1.5 1.5zM12 6c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-                        <h4>UI/UX Design</h4>
+                     <div class="skill-card">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M576 80c0-53-43-96-96-96H96C43 0 0 43 0 96v336c0 53 43 96 96 96h384c53 0 96-43 96-96V80zM288 384c-49.3 0-92-31-106.6-74.1c-1.8-5.3-7.5-8.4-12.8-6.6s-8.4 7.5-6.6 12.8C179.3 359.8 229.7 392 288 392c58.3 0 108.7-32.2 125.1-66.9c1.8-5.3-1.4-11.1-6.6-12.8s-11.1 1.4-12.8 6.6C380 353 337.3 384 288 384zm64-160a32 32 0 1 0 -64 0a32 32 0 1 0 64 0zm-192 0a32 32 0 1 0 -64 0a32 32 0 1 0 64 0z"/></svg>
+                        <h4>DevOps (CI/CD, Docker)</h4>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
         <section id="projects">
-            <div class="container">
-                <h2 style="text-align: center;">My Recent Projects</h2>
+            <div class="container reveal">
+                <h2>Featured Projects</h2>
                 <div class="projects-grid">
-                    <!-- Project 1 -->
                     <div class="project-card">
                         <div class="project-image">
-                            <img src="https://placehold.co/600x400/ff6b6b/ffffff?text=Project+One" alt="Screenshot of Project One">
+                            <img src="https://placehold.co/600x400/112240/64FFDA?text=E-commerce+Backend" alt="Project 1">
                         </div>
                         <div class="project-info">
-                            <h3>E-commerce Platform</h3>
-                            <p>A full-featured e-commerce website built with modern front-end technologies, focusing on a seamless user experience and performance.</p>
+                            <h3>Distributed E-commerce API</h3>
+                            <p>A microservices-based backend for an e-commerce platform using Spring Boot, Eureka for service discovery, and Resilience4j for fault tolerance.</p>
+                            <div class="project-tags"><span>Java</span><span>Spring</span><span>Microservices</span></div>
                             <div class="project-links">
-                                <a href="#" target="_blank">Live Demo</a>
-                                <a href="#" target="_blank">Source Code</a>
+                                <a href="#" target="_blank" aria-label="GitHub Link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
                             </div>
                         </div>
                     </div>
-                    <!-- Project 2 -->
-                    <div class="project-card">
+                     <div class="project-card">
                         <div class="project-image">
-                            <img src="https://placehold.co/600x400/3a6ea5/ffffff?text=Project+Two" alt="Screenshot of Project Two">
+                            <img src="https://placehold.co/600x400/112240/64FFDA?text=Real-time+Analytics" alt="Project 2">
                         </div>
                         <div class="project-info">
-                            <h3>Task Management App</h3>
-                            <p>A responsive and intuitive task management application that helps users organize their daily tasks with a clean, drag-and-drop interface.</p>
+                            <h3>Real-time Analytics Service</h3>
+                            <p>Backend service that processes streaming data with Kafka and provides real-time analytics via a WebSocket API for a live monitoring dashboard.</p>
+                            <div class="project-tags"><span>Java</span><span>Kafka</span><span>WebSocket</span></div>
                             <div class="project-links">
-                                <a href="#" target="_blank">Live Demo</a>
-                                <a href="#" target="_blank">Source Code</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project 3 -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="https://placehold.co/600x400/4ecdc4/ffffff?text=Project+Three" alt="Screenshot of Project Three">
-                        </div>
-                        <div class="project-info">
-                            <h3>Portfolio Website Template</h3>
-                            <p>A creative and customizable portfolio template for developers and designers, built with a mobile-first approach and CSS Grid.</p>
-                            <div class="project-links">
-                                <a href="#" target="_blank">Live Demo</a>
-                                <a href="#" target="_blank">Source Code</a>
+                                <a href="#" target="_blank" aria-label="GitHub Link"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
                             </div>
                         </div>
                     </div>
@@ -590,104 +456,105 @@
             </div>
         </section>
 
-        <!-- Image Gallery Section -->
-        <section id="gallery">
-            <div class="container">
-                <h2 style="text-align: center;">Photography & Design Gallery</h2>
-                <div class="gallery-grid">
-                    <div class="gallery-item"><img src="https://placehold.co/500x500/a2d2ff/ffffff?text=Gallery+1" alt="Gallery image 1"></div>
-                    <div class="gallery-item"><img src="https://placehold.co/500x500/bde0fe/ffffff?text=Gallery+2" alt="Gallery image 2"></div>
-                    <div class="gallery-item"><img src="https://placehold.co/500x500/ffafcc/ffffff?text=Gallery+3" alt="Gallery image 3"></div>
-                    <div class="gallery-item"><img src="https://placehold.co/500x500/ffc8dd/ffffff?text=Gallery+4" alt="Gallery image 4"></div>
-                    <div class="gallery-item"><img src="https://placehold.co/500x500/cdb4db/ffffff?text=Gallery+5" alt="Gallery image 5"></div>
-                    <div class="gallery-item"><img src="https://placehold.co/500x500/fcf6bd/ffffff?text=Gallery+6" alt="Gallery image 6"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
         <section id="contact">
-            <div class="container">
-                <h2 style="text-align: center;">Let's Connect</h2>
-                <p style="text-align: center; max-width: 600px; margin: auto;">Have a project in mind or just want to say hello? Feel free to send me a message. I'll get back to you as soon as possible!</p>
-                <!-- Note: For the form to work, you need a backend service like Formspree or Netlify Forms -->
-                <form class="contact-form" action="https://formspree.io/f/your_form_id" method="POST">
-                    <div class="form-group">
-                        <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email Address</label>
-                        <input type="email" id="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Your Message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn">Send Message</button>
-                </form>
+            <div class="container reveal">
+                <h2>Get In Touch</h2>
+                <p>I'm currently open to new opportunities and collaborations. Whether you have a question or just want to say hi, my inbox is always open. I'll get back to you!</p>
+                <a href="mailto:youremail@example.com" class="btn">Say Hello</a>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
     <footer class="main-footer">
         <div class="container">
-            <div class="social-links">
-                <!-- Replace # with your actual social media links -->
-                <a href="#" target="_blank" aria-label="GitHub">
-                    <!-- Inlined SVG for icons -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                </a>
-                <a href="#" target="_blank" aria-label="LinkedIn">
-                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
-                <a href="#" target="_blank" aria-label="Twitter">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616v.064c0 2.297 1.634 4.208 3.803 4.649-.6.164-1.242.228-1.901.228-.308 0-.608-.03-.9-.084.618 1.953 2.423 3.374 4.564 3.414-1.616 1.267-3.644 2.022-5.86 2.022-.379 0-.753-.022-1.122-.067 2.082 1.332 4.56 2.108 7.24 2.108 8.583 0 13.28-7.115 13.012-13.555.918-.661 1.712-1.482 2.338-2.43z"/></svg>
-                </a>
-            </div>
-            <p>&copy; 2024 John Doe. All Rights Reserved.</p>
+            <p>Designed & Built by Rahul Krishna T</p>
         </div>
     </footer>
 
     <script>
-        // Simple script for mobile navigation toggle and active link highlighting
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
+        // --- JAVASCRIPT LOGIC ---
 
-        hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-        });
-
-        // Close menu when a link is clicked
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Active link highlighting on scroll
-        const sections = document.querySelectorAll('section');
-        const navLi = document.querySelectorAll('.main-nav .nav-links li a');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
-                    current = section.getAttribute('id');
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.getElementById('main-header');
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            const navLinkItems = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+            
+            // 1. Sticky Header Hide/Show on Scroll
+            let lastScrollTop = 0;
+            window.addEventListener('scroll', () => {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrollTop > lastScrollTop) {
+                    header.style.top = '-70px'; // Hide header
+                } else {
+                    header.style.top = '0'; // Show header
                 }
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; 
             });
 
-            navLi.forEach(a => {
-                a.classList.remove('active');
-                if (a.getAttribute('href').includes(current)) {
-                    a.classList.add('active');
-                }
+            // 2. Mobile Navigation Toggle
+            hamburger.addEventListener('click', () => {
+                hamburger.classList.toggle('active');
+                navLinks.classList.toggle('active');
             });
+            
+            navLinkItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // 3. Scroll-triggered animations with Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => observer.observe(el));
+
+            // 4. Active Navigation Link Highlighting on Scroll
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinkItems.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').includes(entry.target.id));
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            sections.forEach(section => navObserver.observe(section));
+
+            // 5. Typewriter Effect
+            const typewriterElement = document.querySelector('.typewriter-text');
+            const textToType = "I build robust backend systems.";
+            let index = 0;
+
+            function type() {
+                if (index < textToType.length) {
+                    typewriterElement.innerHTML = `${textToType.substring(0, index + 1)}<span class="cursor"></span>`;
+                    index++;
+                    setTimeout(type, 100);
+                } else {
+                     // Keep cursor blinking
+                     typewriterElement.innerHTML = `${textToType}<span class="cursor"></span>`;
+                }
+            }
+            // Start typing after a short delay
+            setTimeout(type, 500);
         });
     </script>
 </body>
